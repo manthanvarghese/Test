@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>You Can See Everything – Instagram carousel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;1,800&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f3ead2;
+    --amber:#e9b76a;
+    --ink:#0b0d0a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;display:flex;flex-direction:column;gap:40px;align-items:center;padding:40px 0;font-family:'Inter Tight',Helvetica,Arial,sans-serif;letter-spacing:-.04em}
+
+  .slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--ink);color:var(--cream)}
+
+  /* blurred, darkened still used as the base */
+  .base{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(14px) brightness(var(--b,.38)) saturate(.75);transform:scale(1.1)}
+  .vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 35%,rgba(0,0,0,.65) 100%)}
+  .grain{position:absolute;inset:0;opacity:.16;mix-blend-mode:overlay;pointer-events:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+  /* crisp stills pinned like stitched shots */
+  .still{position:absolute;background-size:cover;background-position:center;box-shadow:0 18px 50px rgba(0,0,0,.55);filter:saturate(.9) contrast(1.04)}
+  .still::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.0),rgba(0,0,0,.18));}
+
+  .tag{position:absolute;font-family:'Space Mono',monospace;font-size:22px;letter-spacing:.04em;opacity:.75}
+  .txt{position:absolute;left:80px;right:100px;line-height:1.22;text-wrap:balance;text-shadow:0 3px 24px rgba(0,0,0,.6)}
+  .txt b{color:var(--amber);font-weight:800;font-style:italic;letter-spacing:-.05em}
+  .big{font-size:88px;line-height:1.04}
+  .mid{font-size:68px;line-height:1.08}
+  .sm{font-size:50px;line-height:1.1;opacity:.95}
+  .credit{font-family:'Space Mono',monospace;font-size:24px;letter-spacing:.02em;opacity:.7}
+  .sig{position:absolute;bottom:50px;left:80px;font-size:24px;letter-spacing:.14em;opacity:.55;text-transform:uppercase}
+.ph{position:absolute;border:2px dashed rgba(243,234,210,.55);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:26px;color:rgba(243,234,210,.7);text-align:center}
+  .cap{position:absolute;font-family:'Space Mono',monospace;font-size:22px;opacity:.75}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide" id="s1">
+  <div class="base" style="background-image:url(img/eye.jpg)"></div>
+  <div class="vignette"></div>
+  <div class="tag" style="top:70px;left:80px">// before the review</div>
+  <div class="txt big" style="top:150px">Hear something enough and it starts to feel <b>true.</b></div>
+  <div class="txt sm" style="top:520px;right:480px">There's a name for it: <b>the illusory truth effect</b></div>
+  <div class="ph" style="left:600px;top:700px;width:380px;height:570px">[ poster ]</div>
+  <div class="grain"></div>
+</section>
+
+<!-- 2 -->
+<section class="slide" id="s2" style="--b:.3">
+  <div class="base" style="background-image:url(img/couch.jpg)"></div>
+  <div class="vignette"></div>
+  <div class="tag" style="top:70px;left:80px">// the real movie</div>
+  <div class="txt mid" style="top:140px">The real movie starts when the shooting <b>ends.</b></div>
+  <div class="txt sm" style="top:400px">In the second act, the main character quietly switches from Liz to the director.</div>
+  <div class="still" style="left:80px;top:790px;width:450px;height:300px;background-image:url(img/holmes-car.jpg);transform:rotate(-1.5deg)"></div>
+  <div class="cap" style="left:80px;top:1110px">// liz</div>
+  <div class="still" style="left:560px;top:880px;width:450px;height:300px;background-image:url(img/fielder.jpg);transform:rotate(1.5deg)"></div>
+  <div class="cap" style="left:560px;top:1200px">// nathan</div>
+  <div class="grain"></div>
+</section>
+
+<!-- 3 -->
+<section class="slide" id="s3" style="--b:.3">
+  <div class="base" style="background-image:url(img/fielder.jpg)"></div>
+  <div class="vignette"></div>
+  <div class="tag" style="top:70px;left:80px">// and you don't notice</div>
+  <div class="txt mid" style="top:140px">You don't even <b>realise.</b></div>
+  <div class="txt sm" style="top:330px">You walk in thinking it's about Elizabeth. It's been about Nathan the whole time.</div>
+  <div class="txt sm" style="top:620px">Nobody tells you. You just <b>accept it.</b></div>
+  <div class="still" style="left:80px;top:880px;width:400px;height:267px;background-image:url(img/couch.jpg);transform:rotate(-2deg)"></div>
+  <div class="still" style="left:540px;top:970px;width:400px;height:225px;background-image:url(img/bed.jpg);transform:rotate(1.5deg)"></div>
+  <div class="grain"></div>
+</section>
+
+<!-- 4 -->
+<section class="slide" id="s4" style="--b:.3">
+  <div class="base" style="background-image:url(img/holmes-car.jpg)"></div>
+  <div class="vignette"></div>
+  <div class="tag" style="top:70px;left:80px">// verdict</div>
+  <div class="txt mid" style="top:130px">Fielder tries to stay <b>“honest”</b> about what he's showing... or does he?</div>
+  <div class="txt sm" style="top:450px">Every cut is a choice, and this one made me question what I was watching.</div>
+  <div class="txt" style="top:660px;font-size:150px;line-height:1;color:var(--amber);font-style:italic;font-weight:800;letter-spacing:-.06em">10/10</div>
+  <div class="still" style="left:80px;top:900px;width:380px;height:214px;background-image:url(img/smile.jpg);transform:rotate(-2deg)"></div>
+  <div class="still" style="left:520px;top:960px;width:400px;height:266px;background-image:url(img/eye.jpg);transform:rotate(2deg)"></div>
+  <div class="grain"></div>
+</section>
+
+</body>
+</html>

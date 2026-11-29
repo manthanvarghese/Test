@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>You Can See Everything – Instagram carousel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;1,800&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f3ead2;
+    --amber:#e9b76a;
+    --ink:#0b0d0a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;display:flex;flex-direction:column;gap:40px;align-items:center;padding:40px 0;font-family:'Inter Tight',Helvetica,Arial,sans-serif;letter-spacing:-.04em}
+
+  .slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--ink);color:var(--cream)}
+
+  /* blurred, darkened still used as the base */
+  .base{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(14px) brightness(var(--b,.38)) saturate(.75);transform:scale(1.1)}
+  .vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 35%,rgba(0,0,0,.65) 100%)}
+  .grain{position:absolute;inset:0;opacity:.16;mix-blend-mode:overlay;pointer-events:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+  /* crisp stills pinned like stitched shots */
+  .still{position:absolute;background-size:cover;background-position:center;box-shadow:0 18px 50px rgba(0,0,0,.55);filter:saturate(.9) contrast(1.04)}
+  .still::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.0),rgba(0,0,0,.18));}
+
+  .tag{position:absolute;font-family:'Space Mono',monospace;font-size:22px;letter-spacing:.04em;opacity:.75}
+  .txt{position:absolute;left:80px;right:100px;line-height:1.22;text-wrap:balance;text-shadow:0 3px 24px rgba(0,0,0,.6)}
+  .txt b{color:var(--amber);font-weight:800;font-style:italic;letter-spacing:-.05em}
+  .big{font-size:88px;line-height:1.04}
+  .mid{font-size:68px;line-height:1.08}
+  .sm{font-size:50px;line-height:1.1;opacity:.95}
+  .credit{font-family:'Space Mono',monospace;font-size:24px;letter-spacing:.02em;opacity:.7}
+  .sig{position:absolute;bottom:50px;left:80px;font-size:24px;letter-spacing:.14em;opacity:.55;text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide" id="s1">
+  <div class="base" style="background-image:url(img/eye.jpg)"></div>
+  <div class="vignette"></div>
+  <div class="tag" style="top:70px;left:80px">// before the review</div>
+  <div class="txt big" style="top:150px">Hear something enough and it starts to feel <b>true.</b></div>
+  <div class="txt sm" style="top:520px">There's a name for it:<br><span style="color:var(--amber);font-size:74px;font-style:italic">the illusory truth effect</span></div>
+  <div class="still" style="left:260px;top:760px;width:770px;height:513px;background-image:url(img/holmes-car.jpg)"></div>
+  <div class="grain"></div>
+</section>
+
+<!-- 2 -->
+<section class="slide" id="s2" style="--b:.3">
+  <div class="base" style="background-image:url(img/couch.jpg)"></div>
+  <div class="vignette"></div>
+  <div class="tag" style="top:70px;left:80px">// you've seen it</div>
+  <div class="txt mid" style="top:140px">You've probably seen a tech guy or a politician do it on national TV.</div>
+  <div class="txt sm" style="top:420px">Same line, every interview,<br>question never answered.</div>
+  <div class="txt sm" style="top:560px">And eventually people just <b style="font-size:62px">accept it.</b></div>
+  <div class="still" style="left:80px;top:820px;width:380px;height:214px;background-image:url(img/smile.jpg);transform:rotate(-2deg)"></div>
+  <div class="still" style="left:560px;top:960px;width:380px;height:214px;background-image:url(img/bed.jpg);transform:rotate(1.5deg)"></div>
+  <div class="grain"></div>
+</section>
+
+<!-- 3 -->
+<section class="slide" id="s3">
+  <div class="base" style="background-image:url(img/holmes-car.jpg)"></div>
+  <div class="vignette"></div>
+  <div class="tag" style="top:70px;left:80px">// the film</div>
+  <div class="txt big" style="top:130px;line-height:1.02;font-size:112px;font-weight:800;font-style:italic;letter-spacing:-.06em">You Can See<br>Everything</div>
+  <div class="txt sm" style="top:380px">by <b>Nathan Fielder</b> is the purest form of <b>human cinema,</b> trying to confuse you on so many levels.</div>
+  <div class="txt credit" style="top:690px">Directed by Nathan Fielder &amp; Lance Oppenheim</div>
+  <div class="still" style="left:150px;top:860px;width:810px;height:540px;background-image:url(img/fielder.jpg)"></div>
+  <div class="grain"></div>
+</section>
+
+<!-- 4 -->
+<section class="slide" id="s4" style="--b:.3">
+  <div class="base" style="background-image:url(img/fielder.jpg)"></div>
+  <div class="vignette"></div>
+  <div class="tag" style="top:70px;left:80px">// verdict</div>
+  <div class="txt mid" style="top:130px">Fielder tries to stay <b>“honest”</b> about what he's showing... or does he?</div>
+  <div class="txt sm" style="top:450px">Every cut is a choice.<br>That's what cinema is for me.</div>
+  <div class="txt" style="top:600px;font-size:150px;line-height:1;color:var(--amber);font-style:italic;font-weight:800;letter-spacing:-.06em">10/10</div>
+  <div class="still" style="left:80px;top:860px;width:380px;height:252px;background-image:url(img/eye.jpg);transform:rotate(2deg)"></div>
+  <div class="still" style="left:500px;top:940px;width:480px;height:321px;background-image:url(img/couch.jpg)"></div>
+  <div class="grain"></div>
+</section>
+
+</body>
+</html>
